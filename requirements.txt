@@ -1,0 +1,6 @@
+SQLAlchemy>=2
+pandas
+matplotlib
+pyodbc
+jupyter
+ipython
