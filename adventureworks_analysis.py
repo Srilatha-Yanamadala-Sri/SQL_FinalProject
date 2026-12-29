@@ -1,4 +1,4 @@
-"""Reusable SQL and Python analyses for the AdventureWorks2025 assignment."""
+"""SQL- och Pythonfunktioner för AdventureWorks2025-analysen."""
 
 from getpass import getpass
 from pathlib import Path
@@ -100,7 +100,7 @@ def analyze_regions(engine):
 
 
 def period_report(engine, start_date, end_date):
-    """VG report: sales and category definitions for an arbitrary inclusive/exclusive period."""
+    """Returnerar försäljning per kategori för en vald period."""
     sql = """
     SELECT
         COALESCE(pc.Name, 'Unknown') AS Category,
