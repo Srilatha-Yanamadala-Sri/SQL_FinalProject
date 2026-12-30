@@ -45,7 +45,7 @@ def read_sql(engine, statement, params=None):
 
 CATEGORY_SALES_SQL = """
 SELECT
-    COALESCE(pc.Name, 'Unknown') AS Category,
+    COALESCE(pc.Name, 'Missing category') AS Category,
     SUM(CAST(sod.LineTotal AS decimal(38, 4))) AS SalesAmount
 FROM Sales.SalesOrderDetail AS sod
 LEFT JOIN Production.Product AS p ON p.ProductID = sod.ProductID
@@ -66,7 +66,7 @@ GROUP BY FORMAT(h.OrderDate, 'yyyy-MM')
 
 REGION_SALES_SQL = """
 SELECT
-    COALESCE(t.Name, 'Unknown') AS Region,
+    COALESCE(t.Name, 'Missing region') AS Region,
     SUM(CAST(d.LineTotal AS decimal(38, 4))) AS SalesAmount,
     COUNT(DISTINCT h.CustomerID) AS UniqueCustomerCount
 FROM Sales.SalesOrderHeader AS h
@@ -103,7 +103,7 @@ def period_report(engine, start_date, end_date):
     """Returnerar försäljning per kategori för en vald period."""
     sql = """
     SELECT
-        COALESCE(pc.Name, 'Unknown') AS Category,
+        COALESCE(pc.Name, 'Missing category') AS Category,
         SUM(CAST(d.LineTotal AS decimal(38, 4))) AS SalesAmount
     FROM Sales.SalesOrderHeader AS h
     JOIN Sales.SalesOrderDetail AS d ON d.SalesOrderID = h.SalesOrderID

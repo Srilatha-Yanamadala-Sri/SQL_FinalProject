@@ -1,7 +1,7 @@
 /* Standalone G analyses for AdventureWorks2025 */
 
 -- 1. Sales by top-level product category
-SELECT COALESCE(pc.Name, 'Unknown') AS Category,
+SELECT COALESCE(pc.Name, 'Missing category') AS Category,
        SUM(CAST(sod.LineTotal AS decimal(38,4))) AS SalesAmount
 FROM Sales.SalesOrderDetail AS sod
 LEFT JOIN Production.Product AS p ON p.ProductID = sod.ProductID
@@ -20,7 +20,7 @@ GROUP BY FORMAT(h.OrderDate, 'yyyy-MM')
 ORDER BY Period;
 
 -- 3. Sales and unique customers by territory/region
-SELECT COALESCE(t.Name, 'Unknown') AS Region,
+SELECT COALESCE(t.Name, 'Missing region') AS Region,
        SUM(CAST(d.LineTotal AS decimal(38,4))) AS SalesAmount,
        COUNT(DISTINCT h.CustomerID) AS UniqueCustomerCount
 FROM Sales.SalesOrderHeader AS h
