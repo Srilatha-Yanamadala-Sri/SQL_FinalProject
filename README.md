@@ -20,6 +20,8 @@ Projektet analyserar försäljning i databasen AdventureWorks2025 med SQL, Pytho
 3. Installera en Microsoft ODBC-drivrutin som stöds av SQL Server.
 4. Öppna [notebooks/SQL_FinalProject.ipynb](notebooks/SQL_FinalProject.ipynb), kontrollera `SERVER`, `AUTH` och `DATABASE`, och kör alla celler.
 
+De faktiska sökvägarna i detta repository är `notebooks/SQL_FinalProject.ipynb` och `data/analysis.sql`.
+
 Windows-autentisering används som standard. För SQL-autentisering sätts `AUTH = "sql"` och `USERNAME`; lösenordet anges vid körning.
 
 ```python
